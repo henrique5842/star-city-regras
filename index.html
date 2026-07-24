@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="pt-BR" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="./logo.png" />
+    <title>Regras — Star City RP</title>
+    <meta name="description" content="Regras oficiais do servidor de roleplay Star City RP." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <script>
+      // aplica o tema salvo antes de renderizar, evitando "flash" ao recarregar.
+      // o valor é gravado como JSON ("light"/"dark", com aspas), então limpamos as aspas.
+      try {
+        var t = (localStorage.getItem('sc-tema') || '').replace(/"/g, '');
+        if (t === 'light') document.documentElement.classList.remove('dark');
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="./src/main.jsx"></script>
+  </body>
+</html>

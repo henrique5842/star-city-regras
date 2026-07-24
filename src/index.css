@@ -1,0 +1,97 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 96px;
+  }
+  /* claro = base; escuro = variante dark: (o <html> já começa com .dark) */
+  body {
+    @apply bg-slate-50 text-slate-900 font-sans antialiased;
+    @apply dark:bg-ink-950 dark:text-slate-100;
+  }
+  ::selection {
+    @apply bg-brand/30;
+  }
+}
+
+@layer components {
+  /* superfície de cartão */
+  .card {
+    @apply rounded-2xl border border-slate-200 bg-white shadow-sm;
+    @apply dark:border-white/[0.06] dark:bg-white/[0.03] dark:shadow-none;
+  }
+  /* botão redondo de ícone */
+  .btn-icon {
+    @apply grid h-9 w-9 place-items-center rounded-full border border-slate-200 bg-white text-slate-600 transition;
+    @apply hover:bg-slate-100 hover:text-slate-900;
+    @apply dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-300 dark:hover:bg-white/10 dark:hover:text-white;
+  }
+  /* pílula neutra (nav, chips) */
+  .pill {
+    @apply rounded-full border border-slate-200 bg-white px-4 py-2 text-[13px] font-semibold text-slate-600 transition;
+    @apply hover:bg-slate-100 hover:text-slate-900;
+    @apply dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-300 dark:hover:bg-white/10 dark:hover:text-white;
+  }
+  .pill-on {
+    @apply border-transparent bg-gradient-to-br from-brand to-brand-600 text-white shadow-lg shadow-brand-600/30;
+    @apply hover:text-white;
+  }
+  .pill-primary {
+    @apply rounded-full bg-gradient-to-br from-brand to-brand-600 px-4 py-2 text-[13px] font-bold text-white shadow-lg shadow-brand-600/30 transition hover:shadow-brand-600/50;
+  }
+  .muted {
+    @apply text-slate-500 dark:text-slate-400;
+  }
+  .field {
+    @apply w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-slate-900 outline-none transition;
+    @apply focus:border-brand focus:ring-4 focus:ring-brand/15;
+    @apply dark:border-white/10 dark:bg-ink-850 dark:text-slate-100;
+  }
+}
+
+@layer utilities {
+  .scroll-thin {
+    scrollbar-width: thin;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .grad-text {
+    background: linear-gradient(120deg, #8fb3ff, #4f8cff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  mark {
+    @apply rounded bg-amber-200 px-0.5 text-amber-900 dark:bg-amber-300/30 dark:text-amber-100;
+  }
+}
+
+.dark ::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+.dark ::-webkit-scrollbar-track {
+  background: transparent;
+}
+.dark ::-webkit-scrollbar-thumb {
+  background: #262a33;
+  border-radius: 8px;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #fff !important;
+    color: #000 !important;
+  }
+}
